@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mDL Experience — Try it on your phone</title>
+<meta name="description" content="A phone-first, 30-second simulation of a mobile driver’s license (mDL) age-threshold check for the December CoPA Leadership Team Meeting. Simulation only; nothing is recorded or sent.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#86BC25">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #86BC25;
+  --neon: #86EB22;
+  --blue: #00A3E0;
+  --ink: #282728;
+  --ink-2: #555555;
+  --bg: #F5F5F5;
+  --surface: #FFFFFF;
+  --line: #E6E6E6;
+  --accent-text: #3F6A00;
+  color-scheme: light;
+}
+html { box-sizing: border-box; }
+body { padding-top: env(safe-area-inset-top, 0px); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1A1A; --surface: #282728; --ink: #F2F2F2; --ink-2: #B5B5B5;
+    --line: #444444; --accent-text: #86EB22; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1A1A; --surface: #282728; --ink: #F2F2F2; --ink-2: #B5B5B5;
+  --line: #444444; --accent-text: #86EB22; color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; overscroll-behavior-y: none; background: var(--bg); color: var(--ink); font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 460px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-left, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 380px) { .card { padding: 20px 16px 16px; } .chip { padding: 10px 14px; } }
+@media (min-width: 600px) { body { padding-top: 24px; } }
+.btn, .chip, .scale button { -webkit-appearance: none; appearance: none; user-select: none; -webkit-user-select: none; }
+.btn:active, .chip:active, .scale button:active { transform: scale(.98); }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: .84rem; color: var(--ink-2); }
+.pill { background: var(--ink); color: var(--neon); padding: 3px 11px; border-radius: 99px; font-size: .72rem; font-weight: 700; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill { background: #000; } }
+.dots { display: flex; gap: 6px; margin-bottom: 14px; }
+.dots i { height: 5px; flex: 1; border-radius: 3px; background: var(--line); }
+.dots i.on { background: var(--green); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--green); border-radius: 20px; padding: 24px 20px 20px; box-shadow: 0 10px 28px rgba(0,0,0,.08); position: relative; overflow: hidden; }
+.rings { position: absolute; right: -90px; top: -90px; width: 260px; height: 260px; opacity: .22; pointer-events: none; }
+.card > * { position: relative; }
+.screen { animation: in .25s ease-out; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+h1 { font-size: clamp(1.7rem, 7.2vw, 2.15rem); font-weight: 300; line-height: 1.12; margin: 0 0 12px; letter-spacing: -.01em; }
+h1 strong { font-weight: 700; color: var(--accent-text); }
+h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.sub { color: var(--ink-2); font-size: .98rem; }
+
+.btn { display: block; width: 100%; background: var(--green); color: #000; border: 2px solid var(--green); font-weight: 700; padding: 14px 20px; border-radius: 10px; min-height: 58px; font-size: 1.05rem; }
+.btn:hover { background: var(--neon); border-color: var(--neon); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink-2); margin-top: 10px; }
+.btn.ghost:hover { background: rgba(134,188,37,.16); }
+.btn.quiet { background: none; border: 0; min-height: 48px; font-weight: 600; color: var(--ink-2); text-decoration: underline; margin-top: 4px; }
+
+.verifier { font-size: .84rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 18px; }
+.verifier b { display: block; font-size: .95rem; }
+.q { font-size: clamp(1.75rem, 7.4vw, 2.2rem); font-weight: 700; line-height: 1.12; margin: 0 0 6px; }
+.sample { display: flex; gap: 12px; align-items: center; background: linear-gradient(135deg, #1E1E1E, #3a3a3a); color: #fff; border-radius: 14px; padding: 14px; margin: 14px 0 18px; position: relative; overflow: hidden; }
+.sample::after { content: ""; position: absolute; right: -36px; bottom: -46px; width: 130px; height: 130px; border-radius: 50%; border: 16px solid rgba(134,188,37,.35); }
+.avatar { width: 44px; height: 54px; background: #555; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: .6rem; text-align: center; line-height: 1.1; flex: none; }
+.sample small { color: #CFCFCF; font-size: .72rem; display: block; }
+.sample b { font-size: .98rem; }
+.says { color: var(--neon); font-weight: 700; font-size: .85rem; margin-top: 2px; }
+.stamp { position: absolute; top: 10px; right: 10px; font-size: .6rem; font-weight: 700; background: var(--neon); color: #000; padding: 2px 8px; border-radius: 99px; z-index: 1; }
+
+.fine { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .8rem; line-height: 1.5; color: var(--ink-2); }
+
+.mark { width: 76px; height: 76px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin: 2px 0 14px; }
+.mark.no { background: transparent; border: 3px solid var(--ink-2); }
+.mark svg { width: 40px; height: 40px; }
+.recv { display: grid; gap: 10px; margin: 14px 0 16px; }
+.recv div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: .88rem; }
+.recv h3 { margin: 0 0 4px; font-size: .84rem; }
+.recv ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+
+fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { background: transparent; border: 2px solid var(--ink-2); border-radius: 99px; padding: 10px 18px; font-weight: 600; min-height: 46px; }
+.chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #000; }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.scale button { border: 2px solid var(--ink-2); background: transparent; border-radius: 12px; min-height: 52px; font-weight: 700; font-size: 1.1rem; }
+.scale button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #000; }
+.ends { display: flex; justify-content: space-between; font-size: .76rem; color: var(--ink-2); margin-top: 6px; }
+
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>mDL Experience · CoPA Leadership Team Meeting</span><span class="pill">SIMULATION</span></div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="card">
+    <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#86BC25" stroke-width="1.5"/><circle cx="100" cy="100" r="70" fill="none" stroke="#86EB22" stroke-width="1.5"/><circle cx="100" cy="100" r="48" fill="none" stroke="#00A3E0" stroke-width="1.5"/></svg>
+    <div id="screen" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var order = ['welcome', 'question', 'result', 'feedback', 'done', 'inside'];
+  var S = { ans: null, tags: {}, comfort: null };
+  var el = document.getElementById('screen');
+  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var dash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>';
+  var FINE = '<p class="fine">This is a simulation using a sample credential. <b>Not shared:</b> name, photo, birth date, address, or license number. The result is illustrative, not a claim about any specific system’s security or capabilities.</p>';
+
+  function go(name) { location.hash = name; }
+
+  var screens = {
+    welcome: function () {
+      return '<h1>Welcome to the <strong>December CoPA Leadership Team Meeting</strong></h1>' +
+        '<p class="sub">Want to try a 30-second simulated mobile driver’s license check before you enter? It’s optional, it uses a sample credential, and you can also come straight in.</p>' +
+        '<button class="btn" id="try">Try the simulation</button>' +
+        '<button class="btn ghost" id="skip">Come straight in</button>' +
+        '<p class="fine">Simulation only. No real ID or personal data is used, and nothing you tap here is saved or sent.</p>';
+    },
+    question: function () {
+      return '<div class="verifier"><b>CoPA Door Reader</b>Simulation · asks one question</div>' +
+        '<h2 class="q">Are you over the age threshold?</h2>' +
+        '<p class="sub">Your sample credential can answer this for you.</p>' +
+        '<div class="sample"><span class="stamp">SAMPLE · NOT REAL</span><div class="avatar">SAMPLE<br>PHOTO</div><div><small>Mobile driver’s license</small><b>Alex Demo</b><div class="says">Sample answer: Yes</div></div></div>' +
+        '<button class="btn" id="yes">Yes, share this answer</button>' +
+        '<button class="btn ghost" id="no">Don’t share</button>' + FINE;
+    },
+    result: function () {
+      var shared = S.ans === 'share';
+      return '<div class="mark' + (shared ? '' : ' no') + '">' + (shared ? check : dash) + '</div>' +
+        '<h2 class="q">' + (shared ? 'Age threshold met: Yes' : 'No data shared') + '</h2>' +
+        '<p class="sub">' + (shared ? 'That’s the simulated result a door reader would see.' : 'That’s a valid choice. The holder decides.') + '</p>' +
+        (shared ?
+          '<div class="recv"><div><h3>What the reader received</h3><ul><li>A yes/no answer</li></ul></div>' +
+          '<div><h3>What it did not receive</h3><ul><li>Name or photo</li><li>Birth date or address</li><li>License number</li></ul></div></div>' : '') +
+        '<p><b>' + (shared ? 'You’re verified in our simulation—welcome to the December CoPA Leadership Team Meeting.' : 'You’re still welcome in. Welcome to the December CoPA Leadership Team Meeting.') + '</b></p>' +
+        '<button class="btn" id="next">Share how it felt</button>' +
+        '<button class="btn quiet" id="enter">Skip and head in</button>';
+    },
+    feedback: function () {
+      var tags = ['Clear', 'Easy', 'Awkward', 'Surprising', 'Reassuring', 'Confusing'];
+      return '<h2>How did that feel?</h2><p class="sub">Two quick taps. Nothing is recorded or sent. This is just to get you thinking before the discussion.</p>' +
+        '<fieldset><legend>What stood out? Pick any.</legend><div class="chips" role="group" aria-label="What stood out">' +
+        tags.map(function (t) { return '<button class="chip" data-t="' + t + '" aria-pressed="' + (S.tags[t] ? 'true' : 'false') + '">' + t + '</button>'; }).join('') +
+        '</div></fieldset>' +
+        '<fieldset><legend>How comfortable would you be using a digital ID like this?</legend><div class="scale" role="group" aria-label="Comfort, 1 to 5">' +
+        [1, 2, 3, 4, 5].map(function (n) { return '<button data-n="' + n + '" aria-pressed="' + (S.comfort === n ? 'true' : 'false') + '" aria-label="' + n + ' of 5">' + n + '</button>'; }).join('') +
+        '</div><div class="ends"><span>Not at all</span><span>Very</span></div></fieldset>' +
+        '<button class="btn" id="finish">Done</button>';
+    },
+    done: function () {
+      return '<div class="mark">' + check + '</div><h2 class="q">Thanks for trying it</h2>' +
+        '<p class="sub">Head into the room. We’ll come back to what felt clear, easy, or awkward as a group.</p>' +
+        '<button class="btn ghost" id="again">Start over</button>';
+    },
+    inside: function () {
+      return '<h1>Welcome in</h1><p class="sub">Head on into the December CoPA Leadership Team Meeting. If you’d like to try the simulation later, you can start it any time.</p>' +
+        '<button class="btn ghost" id="again">Try the simulation</button>';
+    }
+  };
+
+  function wire(name) {
+    function on(id, fn) { var b = document.getElementById(id); if (b) b.onclick = fn; }
+    if (name === 'welcome') { on('try', function () { go('question'); }); on('skip', function () { go('inside'); }); }
+    if (name === 'question') {
+      on('yes', function () { S.ans = 'share'; go('result'); });
+      on('no', function () { S.ans = 'decline'; go('result'); });
+    }
+    if (name === 'result') { on('next', function () { go('feedback'); }); on('enter', function () { go('inside'); }); }
+    if (name === 'feedback') {
+      el.querySelectorAll('.chip').forEach(function (b) {
+        b.onclick = function () { var t = b.dataset.t; S.tags[t] = !S.tags[t]; b.setAttribute('aria-pressed', S.tags[t] ? 'true' : 'false'); };
+      });
+      el.querySelectorAll('.scale button').forEach(function (b) {
+        b.onclick = function () {
+          S.comfort = Number(b.dataset.n);
+          el.querySelectorAll('.scale button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        };
+      });
+      on('finish', function () { go('done'); });
+    }
+    if (name === 'done' || name === 'inside') { on('again', function () { S = { ans: null, tags: {}, comfort: null }; go('welcome'); }); }
+  }
+
+  function render() {
+    var name = location.hash.slice(1);
+    if (order.indexOf(name) < 0) name = 'welcome';
+    if ((name === 'result') && !S.ans) name = 'question';
+    el.innerHTML = '<div class="screen">' + screens[name]() + '</div>';
+    var step = { welcome: 0, question: 1, result: 2, feedback: 3, done: 3, inside: 0 }[name];
+    Array.prototype.forEach.call(document.getElementById('dots').children, function (d, i) { d.classList.toggle('on', i <= step); });
+    wire(name);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>
