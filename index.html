@@ -132,24 +132,23 @@ legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; 
   var screens = {
     welcome: function () {
       return '<h1>Welcome to the <strong>December CoPA Leadership Team Meeting</strong></h1>' +
-        '<p class="sub">Want to try a 30-second simulated mobile driver’s license check before you enter? It’s optional, it uses a sample credential, and you can also come straight in.</p>' +
+        '<p class="sub">Try a 30-second digital transaction by using this simulator to check-in to today’s meeting.</p>' +
         '<button class="btn" id="try">Try the simulation</button>' +
         '<button class="btn ghost" id="skip">Come straight in</button>' +
-        '<p class="fine">Simulation only. No real ID or personal data is used, and nothing you tap here is saved or sent.</p>';
+        '<p class="fine">Simulation only. No real ID or personal data is used and nothing you enter is saved or sent.</p>';
     },
     question: function () {
-      return '<div class="verifier"><b>CoPA Door Reader</b>Simulation · asks one question</div>' +
-        '<h2 class="q">Are you over the age threshold?</h2>' +
-        '<p class="sub">Your sample credential can answer this for you.</p>' +
-        '<div class="sample"><span class="stamp">SAMPLE · NOT REAL</span><div class="avatar">SAMPLE<br>PHOTO</div><div><small>Mobile driver’s license</small><b>Alex Demo</b><div class="says">Sample answer: Yes</div></div></div>' +
+      return '<h2 class="q">Ready to check-in to the December L-Team meeting?</h2>' +
+        '<p class="sub">Please provide photo ID</p>' +
+        '<div class="sample"><span class="stamp">Your Sample ID</span><div class="avatar">SAMPLE<br>PHOTO</div><div><small>Mobile driver’s license</small><b>Alex Demo</b></div></div>' +
         '<button class="btn" id="yes">Yes, share this answer</button>' +
         '<button class="btn ghost" id="no">Don’t share</button>' + FINE;
     },
     result: function () {
       var shared = S.ans === 'share';
       return '<div class="mark' + (shared ? '' : ' no') + '">' + (shared ? check : dash) + '</div>' +
-        '<h2 class="q">' + (shared ? 'Age threshold met: Yes' : 'No data shared') + '</h2>' +
-        '<p class="sub">' + (shared ? 'That’s the simulated result a door reader would see.' : 'That’s a valid choice. The holder decides.') + '</p>' +
+        '<h2 class="q">' + (shared ? 'You’re checked in' : 'No data shared') + '</h2>' +
+        (shared ? '' : '<p class="sub">That’s a valid choice. The holder decides.</p>') +
         (shared ?
           '<div class="recv"><div><h3>What the reader received</h3><ul><li>A yes/no answer</li></ul></div>' +
           '<div><h3>What it did not receive</h3><ul><li>Name or photo</li><li>Birth date or address</li><li>License number</li></ul></div></div>' : '') +
@@ -159,7 +158,7 @@ legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; 
     },
     feedback: function () {
       var tags = ['Clear', 'Easy', 'Awkward', 'Surprising', 'Reassuring', 'Confusing'];
-      return '<h2>How did that feel?</h2><p class="sub">Two quick taps. Nothing is recorded or sent. This is just to get you thinking before the discussion.</p>' +
+      return '<h2>How did that feel?</h2><p class="sub">Your digital transaction is complete. Nothing is recorded or sent for this simulation.</p>' +
         '<fieldset><legend>What stood out? Pick any.</legend><div class="chips" role="group" aria-label="What stood out">' +
         tags.map(function (t) { return '<button class="chip" data-t="' + t + '" aria-pressed="' + (S.tags[t] ? 'true' : 'false') + '">' + t + '</button>'; }).join('') +
         '</div></fieldset>' +
