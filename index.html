@@ -111,7 +111,7 @@ legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; 
 <body>
 <div class="wrap">
   <div class="top"><span>mDL Experience · CoPA Leadership Team Meeting</span><span class="pill">SIMULATION</span></div>
-  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="card">
     <svg class="rings" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#86BC25" stroke-width="1.5"/><circle cx="100" cy="100" r="70" fill="none" stroke="#86EB22" stroke-width="1.5"/><circle cx="100" cy="100" r="48" fill="none" stroke="#00A3E0" stroke-width="1.5"/></svg>
     <div id="screen" aria-live="polite"></div>
@@ -120,8 +120,8 @@ legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; 
 
 <script>
 (function () {
-  var order = ['welcome', 'question', 'result', 'feedback', 'done', 'inside'];
-  var S = { ans: null, tags: {}, comfort: null };
+  var order = ['welcome', 'question', 'result', 'inside'];
+  var S = { ans: null };
   var el = document.getElementById('screen');
   var check = '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var dash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>';
@@ -152,25 +152,7 @@ legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; 
         (shared ?
           '<div class="recv"><div><h3>What the reader received</h3><ul><li>A yes/no answer</li></ul></div>' +
           '<div><h3>What it did not receive</h3><ul><li>Name or photo</li><li>Birth date or address</li><li>License number</li></ul></div></div>' : '') +
-        '<p><b>' + (shared ? 'You’re verified in our simulation—welcome to the December CoPA Leadership Team Meeting.' : 'You’re still welcome in. Welcome to the December CoPA Leadership Team Meeting.') + '</b></p>' +
-        '<button class="btn" id="next">Share how it felt</button>' +
-        '<button class="btn quiet" id="enter">Skip and head in</button>';
-    },
-    feedback: function () {
-      var tags = ['Clear', 'Easy', 'Awkward', 'Surprising', 'Reassuring', 'Confusing'];
-      return '<h2>How did that feel?</h2><p class="sub">Your digital transaction is complete. Nothing is recorded or sent for this simulation.</p>' +
-        '<fieldset><legend>What stood out? Pick any.</legend><div class="chips" role="group" aria-label="What stood out">' +
-        tags.map(function (t) { return '<button class="chip" data-t="' + t + '" aria-pressed="' + (S.tags[t] ? 'true' : 'false') + '">' + t + '</button>'; }).join('') +
-        '</div></fieldset>' +
-        '<fieldset><legend>How comfortable would you be using a digital ID like this?</legend><div class="scale" role="group" aria-label="Comfort, 1 to 5">' +
-        [1, 2, 3, 4, 5].map(function (n) { return '<button data-n="' + n + '" aria-pressed="' + (S.comfort === n ? 'true' : 'false') + '" aria-label="' + n + ' of 5">' + n + '</button>'; }).join('') +
-        '</div><div class="ends"><span>Not at all</span><span>Very</span></div></fieldset>' +
-        '<button class="btn" id="finish">Done</button>';
-    },
-    done: function () {
-      return '<div class="mark">' + check + '</div><h2 class="q">Thanks for trying it</h2>' +
-        '<p class="sub">Head into the room. We’ll come back to what felt clear, easy, or awkward as a group.</p>' +
-        '<button class="btn ghost" id="again">Start over</button>';
+        '<p><b>' + (shared ? 'You’re verified in our simulation—welcome to the December CoPA Leadership Team Meeting.' : 'You’re still welcome in. Welcome to the December CoPA Leadership Team Meeting.') + '</b></p>';
     },
     inside: function () {
       return '<h1>Welcome in</h1><p class="sub">Head on into the December CoPA Leadership Team Meeting. If you’d like to try the simulation later, you can start it any time.</p>' +
@@ -185,20 +167,7 @@ legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; 
       on('yes', function () { S.ans = 'share'; go('result'); });
       on('no', function () { S.ans = 'decline'; go('result'); });
     }
-    if (name === 'result') { on('next', function () { go('feedback'); }); on('enter', function () { go('inside'); }); }
-    if (name === 'feedback') {
-      el.querySelectorAll('.chip').forEach(function (b) {
-        b.onclick = function () { var t = b.dataset.t; S.tags[t] = !S.tags[t]; b.setAttribute('aria-pressed', S.tags[t] ? 'true' : 'false'); };
-      });
-      el.querySelectorAll('.scale button').forEach(function (b) {
-        b.onclick = function () {
-          S.comfort = Number(b.dataset.n);
-          el.querySelectorAll('.scale button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        };
-      });
-      on('finish', function () { go('done'); });
-    }
-    if (name === 'done' || name === 'inside') { on('again', function () { S = { ans: null, tags: {}, comfort: null }; go('welcome'); }); }
+    if (name === 'inside') { on('again', function () { S = { ans: null }; go('welcome'); }); }
   }
 
   function render() {
@@ -206,7 +175,7 @@ legend { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; padding: 0; 
     if (order.indexOf(name) < 0) name = 'welcome';
     if ((name === 'result') && !S.ans) name = 'question';
     el.innerHTML = '<div class="screen">' + screens[name]() + '</div>';
-    var step = { welcome: 0, question: 1, result: 2, feedback: 3, done: 3, inside: 0 }[name];
+    var step = { welcome: 0, question: 1, result: 2, inside: 0 }[name];
     Array.prototype.forEach.call(document.getElementById('dots').children, function (d, i) { d.classList.toggle('on', i <= step); });
     wire(name);
     window.scrollTo(0, 0);
